@@ -1,0 +1,169 @@
+@page "/signup"
+
+<div class="signup-container">
+    <div class="signup-box shadow">
+        <h2 class="text-center mb-3">Create Account</h2>
+        <p class="text-center subtitle mb-4">Join us today and get started</p>
+        
+        <form>
+            <div class="mb-3 text-start">
+                <label class="form-label">Username</label>
+                <input class="form-control" @bind="signupModel.Username" placeholder="Choose a username" />
+            </div>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label">Email</label>
+                <input class="form-control" type="email" @bind="signupModel.Email" placeholder="example@email.com" />
+            </div>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label">Password</label>
+                <input class="form-control" type="password" @bind="signupModel.Password" placeholder="Create a password" />
+            </div>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label">Confirm Password</label>
+                <input class="form-control" type="password" @bind="signupModel.ConfirmPassword" placeholder="Re-enter password" />
+            </div>
+            
+            <button class="btn btn-primary signup-button" type="submit">Sign Up</button>
+            
+            <div class="mt-4 text-center login-section">
+                <span class="muted-text">Already have an account?</span>
+                <a class="link-text ms-1 login-link" href="/"><b>Login</b></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .signup-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #001a33 0%, #003d7a 50%, #001f3f 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .signup-box {
+        background-color: rgba(10, 30, 50, 0.9);
+        border-radius: 12px;
+        padding: 35px;
+        width: 360px;
+        box-shadow: 0 0 20px rgba(50, 120, 255, 0.3);
+        text-align: center;
+        border: 1px solid rgba(50, 120, 255, 0.2);
+    }
+
+    h2 {
+        color: #e5f0ff;
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .subtitle {
+        color: #a5c4d4;
+        font-size: 0.95rem;
+        margin: 10px 0 18px 0;
+    }
+
+    .form-label {
+        color: #cce5ff;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+        display: block;
+        text-align: left;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 94%;
+        padding: 11px;
+        border-radius: 8px;
+        border: 1px solid #5588cc;
+        background-color: #0a1d2d;
+        color: white;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        margin-bottom: 16px;
+    }
+
+    .form-control::placeholder {
+        color: #88b4d4;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #6699ff;
+        box-shadow: 0 0 5px rgba(102, 153, 255, 0.5);
+    }
+
+    .btn-primary {
+        background-color: #3366cc;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .btn-primary:hover {
+        background-color: #4578e6;
+    }
+
+    .signup-button {
+        width: 100%;
+        height: 45px;
+        margin-top: 10px;
+        margin-bottom: 22px;
+        font-size: 1rem;
+    }
+
+    .login-section {
+        margin-top: 28px;
+    }
+
+    .muted-text {
+        color: #99c4e9 !important;
+    }
+
+    .link-text {
+        color: #99ccff;
+        text-decoration: none;
+        font-size: 0.85rem;
+    }
+
+    .link-text:hover {
+        text-decoration: underline;
+        color: #b3d9ff;
+    }
+
+    .login-link {
+        font-weight: bold;
+    }
+
+    @@media (max-width: 500px) {
+        .signup-box {
+            width: 90%;
+            padding: 25px;
+        }
+    }
+</style>
+
+@code {
+    private SignupModel signupModel = new();
+
+    private class SignupModel
+    {
+        public string? Username { get; set; }
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+        public string? ConfirmPassword { get; set; }
+    }
+}

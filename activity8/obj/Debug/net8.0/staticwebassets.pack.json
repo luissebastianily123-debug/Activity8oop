@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "/workspaces/Activity8oop/activity8/obj/Debug/net8.0/scopedcss/projectbundle/activity8.bundle.scp.css",
+      "PackagePath": "staticwebassets/activity8.bundle.scp.css"
+    },
+    {
+      "Id": "/workspaces/Activity8oop/activity8/wwwroot/app.css",
+      "PackagePath": "staticwebassets/app.css"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.activity8.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.activity8.props",
+      "PackagePath": "build\\activity8.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.activity8.props",
+      "PackagePath": "buildMultiTargeting\\activity8.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.activity8.props",
+      "PackagePath": "buildTransitive\\activity8.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

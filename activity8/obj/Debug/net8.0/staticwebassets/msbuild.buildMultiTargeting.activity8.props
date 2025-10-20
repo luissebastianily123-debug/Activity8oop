@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/activity8.props" />
+</Project>

@@ -1,0 +1,181 @@
+﻿@page "/"
+
+<div class="login-container">
+    <div class="login-box shadow">
+        <h2 class="text-center mb-3">Welcome Back!</h2>
+        <p class="text-center subtitle mb-4">Sign in to your account</p>
+        
+        <form>
+            <div class="mb-3 text-start">
+                <label class="form-label">Username</label>
+                <input class="form-control" @bind="loginModel.Username" placeholder="Enter your username" />
+            </div>
+            
+            <div class="text-start mb-3">
+                <label class="form-label">Password</label>
+                <input class="form-control" type="password" @bind="loginModel.Password" placeholder="Enter your password" />
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center remember-section">
+                <div class="form-check text-start">
+                    <input class="form-check-input" type="checkbox" @bind="loginModel.RememberMe" id="rememberMe" />
+                    <label class="form-check-label" for="rememberMe">Remember Me</label>
+                </div>
+                <a class="small link-text" href="#">Forgot Password?</a>
+            </div>
+            
+            <button class="btn btn-primary login-button" type="submit">Login</button>
+            
+            <div class="mt-4 text-center signup-section">
+                <span class="muted-text">Don't have an account?</span>
+                <a class="link-text ms-1 signup-link" href="/signup"><b>Sign Up</b></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #1a0000 0%, #4d0000 50%, #000000 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .login-box {
+        background-color: rgba(40, 10, 10, 0.9);
+        border-radius: 12px;
+        padding: 35px;
+        width: 360px;
+        box-shadow: 0 0 20px rgba(255, 50, 50, 0.3);
+        text-align: center;
+        border: 1px solid rgba(255, 50, 50, 0.2);
+    }
+
+    h2 {
+        color: #ffe5e5;
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .subtitle {
+        color: #d4a5a5;
+        font-size: 0.95rem;
+        margin: 10px 0 18px 0;
+    }
+
+    .form-label {
+        color: #ffcccc;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+        display: block;
+        text-align: left;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 95%;
+        padding: 11px;
+        border-radius: 8px;
+        border: 1px solid #cc5555;
+        background-color: #2d0a0a;
+        color: #fff;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        margin-bottom: 16px;
+    }
+
+    .form-control::placeholder {
+        color: #b88888;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #ff6666;
+        box-shadow: 0 0 5px rgba(255, 102, 102, 0.5);
+    }
+
+    .remember-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        margin-bottom: 20px;
+    }
+
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-check-label {
+        color: #e5bbbb;
+        font-size: 0.85rem;
+    }
+
+    .btn-primary {
+        background-color: #cc3333;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 45px;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #e64545;
+    }
+
+    .link-text {
+        color: #ff9999;
+        text-decoration: none;
+        font-size: 0.85rem;
+    }
+
+    .link-text:hover {
+        text-decoration: underline;
+        color: #ffb3b3;
+    }
+
+    .signup-link {
+        font-weight: bold;
+    }
+
+    .muted-text {
+        color: #c99999 !important;
+    }
+
+    .signup-section {
+        margin-top: 28px;
+    }
+
+    @@media (max-width: 500px) {
+        .login-box {
+            width: 90%;
+            padding: 25px;
+        }
+    }
+</style>
+
+@code {
+    private LoginModel loginModel = new();
+
+    private class LoginModel
+    {
+        public string? Username { get; set; }
+        public string? Password { get; set; }
+        public bool RememberMe { get; set; }
+    }
+}
